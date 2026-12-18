@@ -1,0 +1,97 @@
+window.LIB={
+ "name": "EFL Lecture Library",
+ "bg": "assets/background.jpg",
+ "bgType": "image",
+ "music": "assets/music.mp4",
+ "vol": 0.59,
+ "lectures": [
+  {
+   "title": "Language and Culture Revision Notes V2",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797539439167,
+   "url": "assets/Language_and_Culture_Revision_Notes_V2.pdf"
+  },
+  {
+   "title": "Language and Society 3 Pages Simple",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797539631401,
+   "url": "assets/Language_and_Society_3_Pages_Simple.pdf"
+  },
+  {
+   "title": "Language Variation 3 Pages",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797539655997,
+   "url": "assets/Language_Variation_3_Pages.pdf"
+  },
+  {
+   "title": "Language Variation Lecture04cont and Lecture05 7 Pages",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797540713649,
+   "url": "assets/Language_Variation_Lecture04cont_and_Lecture05_7_Pages.pdf"
+  },
+  {
+   "title": "Language Contact 2Page Summary",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797540806877,
+   "url": "assets/Language_Contact_2Page_Summary.pdf"
+  },
+  {
+   "title": "Research Methodology 6 Page Notes",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1797541125785,
+   "url": "assets/Research_Methodology_6_Page_Notes.pdf"
+  },
+  {
+   "title": "Methodology  2nd",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1797541196820,
+   "url": "assets/Methodology_2nd.pdf"
+  },
+  {
+   "title": "Research Aims Objectives Questions 3rd",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1797541398488,
+   "url": "assets/Research_Aims_Objectives_Questions_3rd.pdf"
+  },
+  {
+   "title": "Civilization Notes Complete",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Civilization",
+   "ts": 1797541857371,
+   "url": "assets/Civilization_Notes_Complete.pdf"
+  },
+  {
+   "title": "ESP summary",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "ESP",
+   "ts": 1797542104598,
+   "url": "assets/ESP_summary.pdf"
+  },
+  {
+   "title": "Learning_and_Teaching_Lectures_1-6_Study_Notes",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797610540769,
+   "url": "assets/Learning_and_Teaching_Lectures_1-6_Study_Notes.pdf"
+  }
+ ]
+};
