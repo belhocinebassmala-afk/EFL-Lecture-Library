@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/background.jpg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.59,
+ "vol": 0.06,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -86,12 +86,12 @@ window.LIB={
    "url": "assets/ESP_summary.pdf"
   },
   {
-   "title": "Learning_and_Teaching_Lectures_1-6_Study_Notes",
+   "title": "Language Contact  (1)",
    "year": "3rd Year",
    "sem": "Semester 5",
    "module": "Linguistics",
-   "ts": 1797610540769,
-   "url": "assets/Learning_and_Teaching_Lectures_1-6_Study_Notes.pdf"
+   "ts": 1797631440205,
+   "url": "assets/Language_Contact__1_.pdf"
   }
  ]
 };
