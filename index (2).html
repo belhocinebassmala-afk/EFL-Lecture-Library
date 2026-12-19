@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-viewer-font="anthropic" style="color-scheme: dark;"><head><meta charset="utf-8">
-<title>EFL Lecture Library</title><style>artifact-sync,artifact-local{display:contents}</style>
+<title>EFL Lecture Library</title>
+<meta name="description" content="Free study notes and lecture summaries for EFL students, organised by year, semester and module.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E"><style>artifact-sync,artifact-local{display:contents}</style>
 <meta name="claude:search" content="A neon night lecture library: glowing glass cards for PDF lectures over an animated purple and blue background with quiet music. Study notes shelf, digital library, dark theme.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -12,11 +14,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times N
 #bg video,#bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
 #stars{position:fixed;inset:0;z-index:1;pointer-events:none}
 main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:28px 18px 80px}
-h1{text-align:center;font-size:clamp(28px,7vw,52px);margin:20px 0 4px;letter-spacing:1px;color:#fff;text-shadow:0 0 12px var(--v),0 0 32px var(--c)}
+h1{text-align:center;font-size:clamp(28px,7vw,52px);margin:20px 0 4px;letter-spacing:1px;color:#fff;text-shadow:0 0 10px #fff,0 0 22px var(--v),0 0 46px var(--v),0 0 70px var(--c)}
 .sub{text-align:center;color:var(--dim);margin:0 0 28px;font-style:italic}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.card{--n:var(--v);position:relative;min-height:170px;padding:18px;border:2px solid var(--n);border-radius:14px;background:rgba(255,255,255,.03);backdrop-filter:blur(2px);box-shadow:0 0 10px var(--n),inset 0 0 14px color-mix(in srgb,var(--n) 45%,transparent);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 0 22px var(--n),inset 0 0 22px color-mix(in srgb,var(--n) 60%,transparent)}
+.card{--n:var(--v);position:relative;min-height:170px;padding:18px;border:2px solid var(--n);border-radius:14px;background:rgba(255,255,255,.03);backdrop-filter:blur(2px);box-shadow:0 0 18px var(--n),0 0 40px color-mix(in srgb,var(--n) 50%,transparent),inset 0 0 20px color-mix(in srgb,var(--n) 50%,transparent);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 28px var(--n),0 0 64px color-mix(in srgb,var(--n) 65%,transparent),inset 0 0 28px color-mix(in srgb,var(--n) 65%,transparent)}
 .card:nth-child(3n+2){--n:var(--c)}.card:nth-child(3n){--n:var(--p)}
 .tag{font:12px system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--n)}
 .t{font-size:19px;line-height:1.3;margin:10px 0;overflow-wrap:anywhere}
@@ -25,7 +27,7 @@ h1{text-align:center;font-size:clamp(28px,7vw,52px);margin:20px 0 4px;letter-spa
 .empty{text-align:center;color:var(--dim);padding:50px 0}
 #enter{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(7,4,26,.92);text-align:center;padding:20px}
 #enter h2{font-size:clamp(26px,7vw,44px);margin:0;text-shadow:0 0 14px var(--v),0 0 30px var(--c)}
-button.neon{font:600 16px system-ui,sans-serif;color:#fff;background:transparent;border:2px solid var(--c);border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 0 14px var(--c),inset 0 0 10px rgba(55,214,255,.3)}
+button.neon{font:600 16px system-ui,sans-serif;color:#fff;background:transparent;border:2px solid var(--c);border-radius:999px;padding:12px 28px;cursor:pointer;box-shadow:0 0 20px var(--c),0 0 40px rgba(55,214,255,.5),inset 0 0 12px rgba(55,214,255,.4)}
 #mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;font-size:20px;padding:8px 14px}
 #panel{margin:0 auto 26px;padding:14px;border:1px dashed var(--v);border-radius:12px;background:rgba(10,6,40,.6);font:14px system-ui,sans-serif;display:grid;gap:10px}
 #panel b{color:var(--c)}#panel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -36,9 +38,13 @@ button.neon{font:600 16px system-ui,sans-serif;color:#fff;background:transparent
 .drop.on{background:rgba(255,79,216,.18)}
 .search{width:100%;background:rgba(18,10,51,.7);color:var(--ink);border:2px solid var(--c);border-radius:999px;padding:11px 18px;font:16px system-ui,sans-serif;margin-bottom:12px;box-shadow:0 0 12px rgba(55,214,255,.4)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;justify-content:center}
-.chip{font:14px system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--v);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip{font:14px system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--v);border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 0 10px var(--v),inset 0 0 8px rgba(178,102,255,.35)}
 .chip.on{background:rgba(178,102,255,.3);box-shadow:0 0 12px var(--v);color:#fff}
 #fb{margin-bottom:22px}
+.when{font:12px system-ui,sans-serif;color:var(--dim);margin:-4px 0 8px}.grp{display:flex;gap:6px}
+.card .open{display:flex;justify-content:space-between;align-items:center}
+.dl{font:12px system-ui,sans-serif;color:var(--n);background:transparent;border:1px solid var(--n);border-radius:999px;padding:5px 11px;cursor:pointer;box-shadow:0 0 10px var(--n)}
+.foot{margin-top:50px;text-align:center;color:var(--dim);font:13px/1.6 system-ui,sans-serif}.foot p{margin:6px 0}
 .new{position:absolute;top:-10px;left:14px;font:700 11px system-ui,sans-serif;letter-spacing:1.5px;background:var(--p);color:#fff;padding:3px 9px;border-radius:999px;box-shadow:0 0 12px var(--p)}
 #panel select{background:#120a33;color:var(--ink);border:1px solid var(--v);border-radius:8px;padding:8px}
 </style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head><body>
@@ -71,12 +77,23 @@ function bar(){const fb=document.getElementById('fb');fb.innerHTML='';
     if(n){try{say('Saving the list\u2026');await pubLib();window._dirty=0;say('Done. Visitors see it in about a minute.')}catch(e){say(e.message)}setTimeout(()=>{bar();list()},5000)}};
    i.onchange=()=>go([...i.files]);z.ondragover=e=>{e.preventDefault();z.classList.add('on')};z.ondragleave=()=>z.classList.remove('on');z.ondrop=e=>{e.preventDefault();go([...e.dataTransfer.files])}}
   fb.append(z)}}
+const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const FV=()=>{try{return JSON.parse(localStorage.fav||'[]')}catch(e){return[]}};
+function starBtn(l){const b=$('button',{className:'dl',textContent:FV().includes(l.url)?'\u2605':'\u2606',title:'Favorite'});b.onclick=e=>{e.preventDefault();e.stopPropagation();let f=FV();f=f.includes(l.url)?f.filter(x=>x!==l.url):[...f,l.url];try{localStorage.fav=JSON.stringify(f)}catch(x){}list()};return b}
+function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
+function footer(){const f=$('footer',{className:'foot'});
+ const sh=$('button',{className:'chip',textContent:'Share this library'});sh.onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:S.name,url:u});else{await navigator.clipboard.writeText(u);sh.textContent='Link copied ✓'}}catch(e){}};
+ const up=$('button',{className:'chip',textContent:'↑ Back to top'});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+ const c=(S.contact||'').trim();let ct=null;if(c){const href=/^https?:\/\//.test(c)?c:c.includes('@')?'mailto:'+c:'https://'+c;ct=$('a',{className:'chip',textContent:'Report a mistake or request a lecture',href,target:'_blank',rel:'noopener'});ct.style.textDecoration='none'}
+ const ts=Math.max(0,...S.lectures.map(l=>l.ts||0));
+ f.append($('div',{className:'chips'},[ct,sh,up].filter(Boolean)),$('p',{textContent:'Free study notes and revision summaries for EFL students. Read online or download.'}),$('p',{textContent:'The notes are made with AI help, so check them against your own lectures.'}),...(ts?[$('p',{textContent:'Last updated '+fmt(ts)})]:[]),$('p',{textContent:'Made by Belhocine Basmala Hiba · '+new Date().getFullYear()}));return f}
 function list(){const gw=document.getElementById('gw');gw.innerHTML='';const q=F.q.toLowerCase();
- const L=S.lectures.map((l,i)=>({l,i})).filter(({l})=>(l.year||'3rd Year')===F.y&&(F.s==='all'||l.sem===F.s)&&(F.m==='all'||l.module===F.m)&&(!q||(l.title+' '+(l.module||'')).toLowerCase().includes(q))).sort((a,b)=>(b.l.ts||0)-(a.l.ts||0));
+ const fv=FV();
+ const L=S.lectures.map((l,i)=>({l,i})).filter(({l})=>(l.year||'3rd Year')===F.y&&(F.s==='all'||l.sem===F.s)&&(F.m==='all'||l.module===F.m)&&(!q||(l.title+' '+(l.module||'')).toLowerCase().includes(q))).sort((a,b)=>(fv.includes(b.l.url)-fv.includes(a.l.url))||((b.l.ts||0)-(a.l.ts||0)));
  const g=$('div',{className:'grid'});
  L.forEach(({l,i})=>{const a=$('a',{className:'card',href:l.url,target:'_blank',rel:'noopener'});
   if(l.ts&&Date.now()-l.ts<864e5)a.append($('span',{className:'new',textContent:'NEW'}));
-  a.append($('div',{className:'tag',textContent:(l.module||'Lecture')+(l.sem?' · '+l.sem:'')}),$('div',{className:'t',textContent:l.title}),$('div',{className:'open',textContent:'Open ›'}));
+  a.append($('div',{className:'tag',textContent:(l.module||'Lecture')+(l.sem?' · '+l.sem:'')}),$('div',{className:'t',textContent:l.title}),$('div',{className:'when',textContent:l.ts?'Added '+fmt(l.ts):''}),$('div',{className:'open'},[$('span',{textContent:'Open ›'}),$('span',{className:'grp'},[starBtn(l),dlBtn(l)])]));
   if(window._own){const x=$('button',{className:'x',textContent:'×',title:'Remove'});x.onclick=e=>{e.preventDefault();S.lectures.splice(i,1);save()};a.append(x)}
   g.append(a)});
  gw.append(L.length?g:$('div',{className:'empty',textContent:'Nothing here yet.'}))}
@@ -85,9 +102,9 @@ function draw(){
  if(S.bg){bg.append(S.bgType==='video'?$('video',{src:S.bg,autoplay:true,loop:true,muted:true,playsInline:true}):$('img',{src:S.bg,alt:''}))}
  app.innerHTML='';
  const m=$('main');
- m.append($('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Pick a lecture from the shelves'}));
+ m.append($('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Choose your year, semester and module, then open or download a lecture.'}));
  m.append($('div',{id:'fb'}),$('div',{id:'gw'}));
- m.append($('p',{className:'sub',style:'margin-top:44px',textContent:'Made by Belhocine Basmala Hiba'}));app.append(m);bar();list();
+ m.append(footer());app.append(m);bar();list();
  if(window._own)m.insertBefore(panel(),m.children[2]);
  if(S.music){
   if(audio)audio.pause();audio=new Audio(S.music);audio.loop=true;audio.volume=S.vol;
@@ -95,7 +112,7 @@ function draw(){
   const mu=$('button',{id:'mute',className:'neon',textContent:'♪'});
   mu.onclick=()=>{if(audio.paused){audio.muted=false;audio.play().catch(()=>{})}else audio.muted=!audio.muted;sync()};
   app.append(mu);
-  const sync=()=>{mu.textContent=audio.muted?'×':audio.paused?'♪ Tap for music':'♪'};audio.onplay=audio.onpause=sync;sync();
+  const sync=()=>{mu.textContent=audio.muted?'×':audio.paused?'♪':'♪'};audio.onplay=audio.onpause=sync;sync();
  }
 }
 
@@ -115,11 +132,12 @@ function panel(){
  const msg=$('div',{id:'msg',textContent:'First time: fill in the three GitHub boxes (saved only in this browser). Then pick a year, semester and module and drag PDFs into the pink box.'});
  const nm=$('input',{type:'text',value:S.name});
  const nb=$('button',{textContent:'Apply name'});nb.onclick=()=>{S.name=nm.value.trim()||S.name;document.querySelector('h1').textContent=S.name;document.title=S.name;save()};
+ const ct=$('input',{type:'text',placeholder:'Contact: email or link',value:S.contact||''});const cb=$('button',{textContent:'Apply contact'});cb.onclick=()=>{S.contact=ct.value.trim();save();draw()};
  const vol=$('input',{type:'range',min:0,max:100,value:Math.round(S.vol*100)});vol.oninput=()=>{S.vol=vol.value/100;if(audio)audio.volume=S.vol;save()};
  const up=(label,accept,fn)=>{const i=$('input',{type:'file',accept,hidden:true});i.onchange=async()=>{const f=i.files[0];if(!f)return;try{msg.textContent='Uploading '+f.name+'\u2026';const n=safe(f.name);await gh('assets/'+n,await b64(f),'Add '+n);fn(f,'assets/'+n);await pubLib();window._dirty=0;draw()}catch(e){msg.textContent=e.message}};return $('label',{className:'b',textContent:label},[i])};
  const pb=$('button',{id:'dlb',textContent:'Publish changes'});pb.style.display=window._dirty?'inline-block':'none';
  pb.onclick=async()=>{try{msg.textContent='Publishing\u2026';await pubLib();window._dirty=0;pb.style.display='none';msg.textContent='Published. Visitors see it in about a minute.'}catch(e){msg.textContent=e.message}};
- return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),
+ return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),row(ct,cb),
   row(up('Choose background (image/video)','image/*,video/*',(f,p)=>{S.bg=p;S.bgType=f.type.startsWith('video')?'video':'image'}),up('Choose music','audio/*,video/mp4,video/webm',(f,p)=>{S.music=p})),row('Music volume ',vol),row(pb),msg]);
 }
 function save(){window._dirty=1;bar();list();const d=document.getElementById('dlb');if(d)d.style.display='inline-block'}
