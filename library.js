@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/background.jpg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.43,
+ "vol": 0.33,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -93,5 +93,6 @@ window.LIB={
    "ts": 1797631440205,
    "url": "assets/Language_Contact__1_.pdf"
   }
- ]
+ ],
+ "contact": "belhocinebassmala@gmail.com"
 };
