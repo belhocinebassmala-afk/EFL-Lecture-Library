@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/background.jpg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.25,
+ "vol": 0.12,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
