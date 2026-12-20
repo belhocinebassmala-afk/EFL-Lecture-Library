@@ -92,6 +92,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797631440205,
    "url": "assets/Language_Contact__1_.pdf"
+  },
+  {
+   "title": "Modernism Notes",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Literature",
+   "ts": 1797806447887,
+   "url": "assets/Modernism_Notes.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com"
