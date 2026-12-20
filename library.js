@@ -38,14 +38,6 @@ window.LIB={
    "url": "assets/Language_Variation_Lecture04cont_and_Lecture05_7_Pages.pdf"
   },
   {
-   "title": "Language Contact 2Page Summary",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797540806877,
-   "url": "assets/Language_Contact_2Page_Summary.pdf"
-  },
-  {
    "title": "Research Methodology 6 Page Notes",
    "year": "3rd Year",
    "sem": "Semester 5",
