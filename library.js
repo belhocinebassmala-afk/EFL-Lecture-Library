@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/background.jpg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.12,
+ "vol": 0.07,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -84,14 +84,6 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797631440205,
    "url": "assets/Language_Contact__1_.pdf"
-  },
-  {
-   "title": "Modernism Notes",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Literature",
-   "ts": 1797806513933,
-   "url": "assets/Modernism_Notes.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com"
