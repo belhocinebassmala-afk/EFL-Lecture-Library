@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/WhatsApp_Image_2026-12-21_at_14.58.43.jpeg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.1,
+ "vol": 0.07,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
