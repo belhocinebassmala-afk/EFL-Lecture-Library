@@ -30,14 +30,6 @@ window.LIB={
    "url": "assets/Language_Variation_3_Pages.pdf"
   },
   {
-   "title": "Language Variation Lecture04cont and Lecture05 7 Pages",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797540713649,
-   "url": "assets/Language_Variation_Lecture04cont_and_Lecture05_7_Pages.pdf"
-  },
-  {
    "title": "Research Methodology 6 Page Notes",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -76,14 +68,6 @@ window.LIB={
    "module": "ESP",
    "ts": 1797542104598,
    "url": "assets/ESP_summary.pdf"
-  },
-  {
-   "title": "Language Contact  (1)",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797631440205,
-   "url": "assets/Language_Contact__1_.pdf"
   },
   {
    "title": "Modernism 1st lecture",
