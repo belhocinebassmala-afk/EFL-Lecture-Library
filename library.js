@@ -92,6 +92,14 @@ window.LIB={
    "module": "Literature",
    "ts": 1797858570004,
    "url": "assets/Modernism_1st_lecture.pdf"
+  },
+  {
+   "title": "Marxism 2nd lecture",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Literature",
+   "ts": 1797976469514,
+   "url": "assets/Marxism_2nd_lecture_.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
