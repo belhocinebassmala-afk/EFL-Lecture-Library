@@ -36,7 +36,10 @@ button.neon{font:600 16px system-ui,sans-serif;color:#fff;background:transparent
 #panel b{color:var(--c)}#panel .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #panel input[type=text],#panel input[type=password]{background:#120a33;color:var(--ink);border:1px solid var(--v);border-radius:8px;padding:8px;min-width:0;flex:1}
 #panel button,#panel label.b{background:#1b0f4d;color:var(--ink);border:1px solid var(--c);border-radius:8px;padding:8px 12px;cursor:pointer}
-#msg{color:var(--p)}#vis{color:var(--c);font-weight:600}
+#msg{color:var(--p)}
+.cm{max-width:700px;margin:50px auto 0;padding:18px;border:2px solid var(--v);border-radius:14px;box-shadow:0 0 18px var(--v),inset 0 0 16px rgba(178,102,255,.3);background:rgba(255,255,255,.03);font:15px system-ui,sans-serif}
+.cm h2{margin:0 0 10px;font:600 24px Georgia,serif;text-shadow:0 0 12px var(--v)}.cm textarea{width:100%;background:#120a33;color:var(--ink);border:1px solid var(--c);border-radius:10px;padding:10px;font:inherit;margin:10px 0}
+.cmi{border-top:1px solid rgba(178,102,255,.3);padding:10px 0}.cmi p{margin:4px 0;overflow-wrap:anywhere}.cmmsg{color:var(--p);min-height:1.2em;margin:6px 0}.cmrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#vis{color:var(--c);font-weight:600}
 .drop{display:block;text-align:center;margin:6px 0 12px;padding:16px;border:2px dashed var(--p);border-radius:14px;color:var(--ink);font:15px system-ui,sans-serif;cursor:pointer;box-shadow:0 0 14px rgba(255,79,216,.45),inset 0 0 12px rgba(255,79,216,.2)}
 .drop.on{background:rgba(255,79,216,.18)}
 .search{width:100%;background:rgba(18,10,51,.7);color:var(--ink);border:2px solid var(--c);border-radius:999px;padding:11px 18px;font:16px system-ui,sans-serif;margin-bottom:12px;box-shadow:0 0 12px rgba(55,214,255,.4)}
@@ -77,13 +80,31 @@ function bar(){const fb=document.getElementById('fb');fb.innerHTML='';
   const z=$('label',{className:'drop',textContent:ok?'+ Drop or choose PDFs for '+[F.y,F.s,F.m!=='all'?F.m:''].filter(Boolean).join(' · '):'Owner: pick a semester and module above, then drop your PDFs here'});
   if(ok){const i=$('input',{type:'file',accept:'application/pdf',multiple:true,hidden:true});z.append(i);
    const go=async fs=>{let n=0;const b0=S.lectures.length;try{for(const f of fs){if(f.type!=='application/pdf')continue;const nn=safe(f.name);say('Uploading '+f.name+'\u2026');await gh('assets/'+nn,await b64(f),'Add '+nn);S.lectures.push({title:f.name.replace(/\.pdf$/i,'').replace(/_/g,' ').trim(),year:F.y,sem:F.s,module:F.m==='all'?'':F.m,ts:Date.now(),url:'assets/'+nn});n++;list()}}catch(e){say((e&&e.message)||'Upload failed')}
-    if(n){try{say('Saving the list\u2026');await pubLib();window._dirty=0;await pingNotify(S.lectures.slice(b0));say('Done. Visitors see it in about a minute.'+(G.get().n?' Subscribers were emailed.':''))}catch(e){say(e.message)}setTimeout(()=>{bar();list()},5000)}};
+    if(n){try{say('Saving the list\u2026');await pubLib();window._dirty=0;await pingNotify(S.lectures.slice(b0));say('Done. Visitors see it in about a minute.'+(S.api?' Subscribers were emailed.':''))}catch(e){say(e.message)}setTimeout(()=>{bar();list()},5000)}};
    i.onchange=()=>go([...i.files]);z.ondragover=e=>{e.preventDefault();z.classList.add('on')};z.ondragleave=()=>z.classList.remove('on');z.ondrop=e=>{e.preventDefault();go([...e.dataTransfer.files])}}
   fb.append(z)}}
 const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const FV=()=>{try{return JSON.parse(localStorage.fav||'[]')}catch(e){return[]}};
 function starBtn(l){const b=$('button',{className:'dl',textContent:FV().includes(l.url)?'\u2605':'\u2606',title:'Favorite'});b.onclick=e=>{e.preventDefault();e.stopPropagation();let f=FV();f=f.includes(l.url)?f.filter(x=>x!==l.url):[...f,l.url];try{localStorage.fav=JSON.stringify(f)}catch(x){}list()};return b}
 function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
+let ME=null;
+const jwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
+const API=b=>fetch(S.api,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+try{const t=sessionStorage.gt,p=t&&jwt(t);if(p&&p.exp*1000>Date.now())ME={t,name:p.name||p.email}}catch(e){}
+function community(){
+ if(!S.api||!S.gid)return null;
+ const w=$('section',{className:'cm'}),box=$('div',{className:'cmrow'}),msg=$('p',{className:'cmmsg'}),list=$('div');
+ const ta=$('textarea',{placeholder:'Write your feedback or comment\u2026',maxLength:600,rows:3});
+ const post=$('button',{className:'chip',textContent:'Post'}),al=$('button',{className:'chip',textContent:'Get lecture alerts'}),so=$('button',{className:'chip',textContent:'Sign out'});
+ const call=async b=>{try{const r=await API(Object.assign({token:ME&&ME.t},b));if(!r.ok&&/sign in/i.test(r.err||'')){ME=null;show()}return r}catch(e){return{ok:0,err:'Could not reach the server.'}}};
+ const show=()=>{box.innerHTML='';if(ME){box.append($('span',{textContent:'Signed in as '+ME.name}),al,so);ta.disabled=post.disabled=false}else{ta.disabled=post.disabled=true;const b=$('div');box.append(b,$('span',{textContent:'Sign in to comment or get alerts'}));gsi(b,show)}};
+ post.onclick=async()=>{const t=ta.value.trim();if(!t||!ME)return;msg.textContent='Sending\u2026';const r=await call({action:'comment',text:t});msg.textContent=r.ok?'Thank you! Your comment will appear after approval.':(r.err||'Something went wrong.');if(r.ok)ta.value=''};
+ al.onclick=async()=>{msg.textContent='Saving\u2026';const r=await call({action:'subscribe'});msg.textContent=r.ok?'You are on the alert list.':(r.err||'Something went wrong.')};
+ so.onclick=()=>{ME=null;try{sessionStorage.removeItem('gt');google.accounts.id.disableAutoSelect()}catch(e){}show()};
+ fetch(S.api+'?action=comments').then(r=>r.json()).then(j=>{const c=j.comments||[];if(!c.length)list.textContent='No comments yet. Be the first.';c.forEach(x=>list.append($('div',{className:'cmi'},[$('b',{textContent:x.name}),$('span',{textContent:'  \u00b7  '+fmt(x.t)}),$('p',{textContent:x.text})])))}).catch(()=>{list.textContent='Comments could not load.'});
+ w.append($('h2',{textContent:'Send feedback'}),box,ta,$('div',{className:'cmrow'},[post]),msg,list);show();return w}
+function gsi(el,done){const go=()=>{google.accounts.id.initialize({client_id:S.gid,callback:r=>{const p=jwt(r.credential)||{};ME={t:r.credential,name:p.name||p.email};try{sessionStorage.gt=r.credential}catch(e){}done()}});google.accounts.id.renderButton(el,{theme:'filled_blue',size:'large',text:'signin_with'})};
+ if(window.google&&google.accounts)return go();let s=document.getElementById('gsi');if(!s){s=$('script',{id:'gsi',src:'https://accounts.google.com/gsi/client',async:true});document.head.append(s)}s.addEventListener('load',go)}
 function footer(){const f=$('footer',{className:'foot'});
  const sh=$('button',{className:'chip',textContent:'Share this library'});sh.onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:S.name,url:u});else{await navigator.clipboard.writeText(u);sh.textContent='Link copied ✓'}}catch(e){}};
  const up=$('button',{className:'chip',textContent:'↑ Back to top'});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -109,7 +130,7 @@ function draw(){
  const m=$('main');
  m.append($('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Choose your year, semester and module, then open or download a lecture.'}));
  m.append($('div',{id:'fb'}),$('div',{id:'gw'}));
- m.append(footer());app.append(m);bar();list();
+ const cm=community();if(cm)m.append(cm);m.append(footer());app.append(m);bar();list();
  if(window._own)m.insertBefore(panel(),m.children[2]);
  if(S.music){
   if(audio)audio.pause();audio=new Audio(S.music);audio.loop=true;audio.volume=S.vol;try{audio.muted=localStorage.mute==='1'}catch(e){}
@@ -129,7 +150,7 @@ async function gh(path,content,msg){const c=G.get();if(!c.u||!c.r||!c.t)throw ne
  const url='https://api.github.com/repos/'+c.u+'/'+c.r+'/contents/'+path,H={Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'};
  let sha;const g=await fetch(url,{headers:H});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub error '+g.status+': check username, repository name and token.');
  const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content,sha})});if(!p.ok)throw new Error('Upload failed ('+p.status+') for '+path+'. If the file is over 25 MB, upload it on github.com instead.')}
-async function pingNotify(items){const c=G.get();if(!c.n||!c.k||!items.length)return;try{await fetch(c.n,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:c.k,site:location.href.split('#')[0],items:items.map(i=>({title:i.title,module:i.module}))})})}catch(e){}}
+async function pingNotify(items){const c=G.get();if(!S.api||!c.k||!items.length)return;try{await fetch(S.api,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'notify',key:c.k,site:location.href.split('#')[0],items:items.map(i=>({title:i.title,module:i.module}))})})}catch(e){}}
 const pubLib=()=>gh('library.js',utf('window.LIB='+JSON.stringify(S,null,1)+';'),'Update library');
 const say=t=>{const d=document.querySelector('.drop');if(d)d.textContent=t};
 function panel(){
@@ -140,13 +161,15 @@ function panel(){
  const nb=$('button',{textContent:'Apply name'});nb.onclick=()=>{S.name=nm.value.trim()||S.name;document.querySelector('h1').textContent=S.name;document.title=S.name;save()};
  const ct=$('input',{type:'text',placeholder:'Contact: email or link',value:S.contact||''});const cb=$('button',{textContent:'Apply contact'});cb.onclick=()=>{S.contact=ct.value.trim();save();draw()};
  const fi=$('input',{type:'text',placeholder:'Feedback form link',value:S.feedback||''});const fib=$('button',{textContent:'Apply feedback link'});fib.onclick=()=>{S.feedback=fi.value.trim();save();draw()};
+ const ai=$('input',{type:'text',placeholder:'Script link (from Google Apps Script)',value:S.api||''});const aib=$('button',{textContent:'Apply script link'});aib.onclick=()=>{S.api=ai.value.trim();save();draw()};
+ const gi=$('input',{type:'text',placeholder:'Google Client ID',value:S.gid||''});const gib=$('button',{textContent:'Apply Client ID'});gib.onclick=()=>{S.gid=gi.value.trim();save();draw()};
  const vis=$('div',{id:'vis',textContent:'Visitors: loading…'});fetch('https://efl-library.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{vis.textContent='Visitors so far: '+j.count}).catch(()=>{vis.textContent='Visitor count not available yet. In GoatCounter Settings, turn on "Allow adding visitor counts on your website".'});
  const nf=$('input',{type:'text',placeholder:'Notify-me form link',value:S.notify||''});const nfb=$('button',{textContent:'Apply form link'});nfb.onclick=()=>{S.notify=nf.value.trim();save();draw()};
  const vol=$('input',{type:'range',min:0,max:100,value:Math.round(S.vol*100)});vol.oninput=()=>{S.vol=vol.value/100;if(audio)audio.volume=S.vol;save()};
  const up=(label,accept,fn)=>{const i=$('input',{type:'file',accept,hidden:true});i.onchange=async()=>{const f=i.files[0];if(!f)return;try{msg.textContent='Uploading '+f.name+'\u2026';const n=safe(f.name);await gh('assets/'+n,await b64(f),'Add '+n);fn(f,'assets/'+n);await pubLib();window._dirty=0;draw()}catch(e){msg.textContent=e.message}};return $('label',{className:'b',textContent:label},[i])};
  const pb=$('button',{id:'dlb',textContent:'Publish changes'});pb.style.display=window._dirty?'inline-block':'none';
  pb.onclick=async()=>{try{msg.textContent='Publishing\u2026';await pubLib();window._dirty=0;pb.style.display='none';msg.textContent='Published. Visitors see it in about a minute.'}catch(e){msg.textContent=e.message}};
- return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(vis),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),row(ct,cb),row(nf,nfb),row(fi,fib),row(mk('Alert script link','n'),mk('Alert secret word','k','password')),
+ return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(vis),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),row(ct,cb),row(nf,nfb),row(fi,fib),row(ai,aib),row(gi,gib),row(mk('Alert secret word','k','password')),
   row(up('Choose background (image/video)','image/*,video/*',(f,p)=>{S.bg=p;S.bgType=f.type.startsWith('video')?'video':'image'}),up('Choose music','audio/*,video/mp4,video/webm',(f,p)=>{S.music=p})),row('Music volume ',vol),row(pb),msg]);
 }
 function save(){window._dirty=1;bar();list();const d=document.getElementById('dlb');if(d)d.style.display='inline-block'}
