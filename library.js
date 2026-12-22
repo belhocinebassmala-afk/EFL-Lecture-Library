@@ -84,6 +84,14 @@ window.LIB={
    "module": "Literature",
    "ts": 1797976469514,
    "url": "assets/Marxism_2nd_lecture_.pdf"
+  },
+  {
+   "title": "Language Variation Lecture 04 continuous and Lecture 05",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797977800025,
+   "url": "assets/Language_Variation_Lecture_04_continuous_and_Lecture_05_.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
