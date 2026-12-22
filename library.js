@@ -92,6 +92,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797977800025,
    "url": "assets/Language_Variation_Lecture_04_continuous_and_Lecture_05_.pdf"
+  },
+  {
+   "title": "Language  Contact 6th lecture",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797977830642,
+   "url": "assets/Language_Contact_6th_lecture.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
