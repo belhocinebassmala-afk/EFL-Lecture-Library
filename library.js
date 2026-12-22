@@ -94,5 +94,7 @@ window.LIB={
    "url": "assets/Modernism_1st_lecture.pdf"
   }
  ],
- "contact": "belhocinebassmala@gmail.com"
+ "contact": "belhocinebassmala@gmail.com",
+ "notify": "",
+ "feedback": ""
 };
