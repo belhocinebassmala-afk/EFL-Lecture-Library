@@ -95,5 +95,5 @@ window.LIB={
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
- "notify": "https://docs.google.com/forms/d/e/1FAIpQLScDmuFZfxJT-LT_vMqcbsapUXPeYj4lr52vI2ynZE9vaB67ew/viewform?usp=publish-editor"
+ "notify": "https://forms.gle/TWR82GQCyX4w1PwM7"
 };
