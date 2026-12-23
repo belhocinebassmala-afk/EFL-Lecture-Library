@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/WhatsApp_Image_2026-12-21_at_14.58.43.jpeg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.07,
+ "vol": 0.11,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -28,14 +28,6 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797539655997,
    "url": "assets/Language_Variation_3_Pages.pdf"
-  },
-  {
-   "title": "Language Variation Lecture04cont and Lecture05 7 Pages",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797540713649,
-   "url": "assets/Language_Variation_Lecture04cont_and_Lecture05_7_Pages.pdf"
   },
   {
    "title": "Research Methodology 6 Page Notes",
@@ -78,23 +70,41 @@ window.LIB={
    "url": "assets/ESP_summary.pdf"
   },
   {
-   "title": "Language Contact  (1)",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797631440205,
-   "url": "assets/Language_Contact__1_.pdf"
-  },
-  {
    "title": "Modernism 1st lecture",
    "year": "3rd Year",
    "sem": "Semester 5",
    "module": "Literature",
    "ts": 1797858570004,
    "url": "assets/Modernism_1st_lecture.pdf"
+  },
+  {
+   "title": "Marxism 2nd lecture",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Literature",
+   "ts": 1797976469514,
+   "url": "assets/Marxism_2nd_lecture_.pdf"
+  },
+  {
+   "title": "Language Variation Lecture 04 continuous and Lecture 05",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797977800025,
+   "url": "assets/Language_Variation_Lecture_04_continuous_and_Lecture_05_.pdf"
+  },
+  {
+   "title": "Language  Contact 6th lecture",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1797977830642,
+   "url": "assets/Language_Contact_6th_lecture.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
  "notify": "",
- "feedback": ""
+ "feedback": "",
+ "gid": "634173215553-fbjg3959ai02bmp4cdmmm0qffhgom6k0.apps.googleusercontent.com",
+ "api": "https://script.google.com/macros/s/AKfycbxdASgBXCxtZFvg9i9udYetB9MC1_IxgGKAi5MYHqJsneJWHuITRZhufNztJHM77ID-Sg/exec"
 };
