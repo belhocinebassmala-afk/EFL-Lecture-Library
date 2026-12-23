@@ -37,6 +37,7 @@ button.neon{font:600 16px system-ui,sans-serif;color:#fff;background:transparent
 #panel input[type=text],#panel input[type=password]{background:#120a33;color:var(--ink);border:1px solid var(--v);border-radius:8px;padding:8px;min-width:0;flex:1}
 #panel button,#panel label.b{background:#1b0f4d;color:var(--ink);border:1px solid var(--c);border-radius:8px;padding:8px 12px;cursor:pointer}
 #msg{color:var(--p)}
+.cmodal{position:fixed;inset:0;z-index:60;background:rgba(7,4,26,.88);display:flex;align-items:center;justify-content:center;padding:14px}.cmbox{max-height:90vh;overflow:auto;width:min(700px,100%);text-align:center}.cmbox .cm{margin:0 0 12px;text-align:left}.grp{flex-wrap:wrap;justify-content:flex-end}
 .cm{max-width:700px;margin:50px auto 0;padding:18px;border:2px solid var(--v);border-radius:14px;box-shadow:0 0 18px var(--v),inset 0 0 16px rgba(178,102,255,.3);background:rgba(255,255,255,.03);font:15px system-ui,sans-serif}
 .cm h2{margin:0 0 10px;font:600 24px Georgia,serif;text-shadow:0 0 12px var(--v)}.cm textarea{width:100%;background:#120a33;color:var(--ink);border:1px solid var(--c);border-radius:10px;padding:10px;font:inherit;margin:10px 0}
 .cmi{border-top:1px solid rgba(178,102,255,.3);padding:10px 0}.cmi p{margin:4px 0;overflow-wrap:anywhere}.cmmsg{color:var(--p);min-height:1.2em;margin:6px 0}.cmrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#vis{color:var(--c);font-weight:600}
@@ -86,24 +87,29 @@ function bar(){const fb=document.getElementById('fb');fb.innerHTML='';
 const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const FV=()=>{try{return JSON.parse(localStorage.fav||'[]')}catch(e){return[]}};
 function starBtn(l){const b=$('button',{className:'dl',textContent:FV().includes(l.url)?'\u2605':'\u2606',title:'Favorite'});b.onclick=e=>{e.preventDefault();e.stopPropagation();let f=FV();f=f.includes(l.url)?f.filter(x=>x!==l.url):[...f,l.url];try{localStorage.fav=JSON.stringify(f)}catch(x){}list()};return b}
+let CC={};
+function loadCounts(){if(!S.api)return;fetch(S.api+'?action=counts&_='+Date.now()).then(r=>r.json()).then(j=>{CC=j.counts||{};list()}).catch(()=>{})}
+function openThread(l){const o=$('div',{className:'cmodal'}),b=$('div',{className:'cmbox'}),x=$('button',{className:'chip',textContent:'Close'});const close=()=>{o.remove();loadCounts()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};b.append(thread(l.url,l.title),x);o.append(b);document.body.append(o)}
+function cmBtn(l){if(!S.api||!S.gid)return null;const b=$('button',{className:'dl',textContent:'💬'+(CC[l.url]?' '+CC[l.url]:''),title:'Comments'});b.onclick=e=>{e.preventDefault();e.stopPropagation();openThread(l)};return b}
 function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
 let ME=null;
 const jwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
 const API=b=>fetch(S.api,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
 try{const t=sessionStorage.gt,p=t&&jwt(t);if(p&&p.exp*1000>Date.now())ME={t,name:p.name||p.email}}catch(e){}
-function community(){
+function community(){return thread('','Send feedback')}
+function thread(lec,title){
  if(!S.api||!S.gid)return null;
- const w=$('section',{className:'cm'}),box=$('div',{className:'cmrow'}),msg=$('p',{className:'cmmsg'}),list=$('div');
+ const w=$('section',{className:'cm'}),box=$('div',{className:'cmrow'}),msg=$('p',{className:'cmmsg',textContent:'Your Google name is shown with your comment.'}),list=$('div');
  const ta=$('textarea',{placeholder:'Write your feedback or comment\u2026',maxLength:600,rows:3});
  const post=$('button',{className:'chip',textContent:'Post'}),al=$('button',{className:'chip',textContent:'Get lecture alerts'}),so=$('button',{className:'chip',textContent:'Sign out'});
  const call=async b=>{try{const r=await API(Object.assign({token:ME&&ME.t},b));if(!r.ok&&/sign in/i.test(r.err||'')){ME=null;show()}return r}catch(e){return{ok:0,err:'Could not reach the server.'}}};
  const show=()=>{box.innerHTML='';if(ME){box.append($('span',{textContent:'Signed in as '+ME.name}),al,so);ta.disabled=post.disabled=false}else{ta.disabled=post.disabled=true;const b=$('div');box.append(b,$('span',{textContent:'Sign in to comment or get alerts'}));gsi(b,show)}};
- post.onclick=async()=>{const t=ta.value.trim();if(!t||!ME)return;msg.textContent='Sending\u2026';const r=await call({action:'comment',text:t});msg.textContent=r.ok?'Thank you! Your comment will appear after approval.':(r.err||'Something went wrong.');if(r.ok)ta.value=''};
+ post.onclick=async()=>{const t=ta.value.trim();if(!t||!ME)return;msg.textContent='Sending\u2026';const r=await call({action:'comment',text:t,lecture:lec});msg.textContent=r.ok?'Thank you! Your comment is posted.':(r.err||'Something went wrong.');if(r.ok){ta.value='';load()}};
  al.onclick=async()=>{msg.textContent='Saving\u2026';const r=await call({action:'subscribe'});msg.textContent=r.ok?'You are on the alert list.':(r.err||'Something went wrong.')};
  so.onclick=()=>{ME=null;try{sessionStorage.removeItem('gt');google.accounts.id.disableAutoSelect()}catch(e){}show()};
- fetch(S.api+'?action=comments').then(r=>r.json()).then(j=>{const c=j.comments||[];if(!c.length)list.textContent='No comments yet. Be the first.';c.forEach(x=>list.append($('div',{className:'cmi'},[$('b',{textContent:x.name}),$('span',{textContent:'  \u00b7  '+fmt(x.t)}),$('p',{textContent:x.text})])))}).catch(()=>{list.textContent='Comments could not load.'});
- w.append($('h2',{textContent:'Send feedback'}),box,ta,$('div',{className:'cmrow'},[post]),msg,list);show();return w}
-function gsi(el,done){const go=()=>{google.accounts.id.initialize({client_id:S.gid,callback:r=>{const p=jwt(r.credential)||{};ME={t:r.credential,name:p.name||p.email};try{sessionStorage.gt=r.credential}catch(e){}done()}});google.accounts.id.renderButton(el,{theme:'filled_blue',size:'large',text:'signin_with'})};
+ const load=()=>fetch(S.api+'?action=comments&lecture='+encodeURIComponent(lec)+'&_='+Date.now()).then(r=>r.json()).then(j=>{list.innerHTML='';const c=j.comments||[];if(!c.length)list.textContent='No comments yet. Be the first.';c.forEach(x=>list.append($('div',{className:'cmi'},[$('b',{textContent:x.name}),$('span',{textContent:'  \u00b7  '+fmt(x.t)}),$('p',{textContent:x.text})])))}).catch(()=>{list.textContent='Comments could not load.'});load();
+ w.append($('h2',{textContent:title}),box,ta,$('div',{className:'cmrow'},[post]),msg,list);show();return w}
+function gsi(el,done){const go=()=>{google.accounts.id.initialize({client_id:S.gid,callback:r=>{const p=jwt(r.credential)||{};ME={t:r.credential,name:p.name||p.email};try{sessionStorage.gt=r.credential}catch(e){}API({action:'login',token:r.credential}).catch(()=>{});done()}});google.accounts.id.renderButton(el,{theme:'filled_blue',size:'large',text:'signin_with'})};
  if(window.google&&google.accounts)return go();let s=document.getElementById('gsi');if(!s){s=$('script',{id:'gsi',src:'https://accounts.google.com/gsi/client',async:true});document.head.append(s)}s.addEventListener('load',go)}
 function footer(){const f=$('footer',{className:'foot'});
  const sh=$('button',{className:'chip',textContent:'Share this library'});sh.onclick=async()=>{const u=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:S.name,url:u});else{await navigator.clipboard.writeText(u);sh.textContent='Link copied ✓'}}catch(e){}};
@@ -119,7 +125,7 @@ function list(){const gw=document.getElementById('gw');gw.innerHTML='';const q=F
  const g=$('div',{className:'grid'});
  L.forEach(({l,i})=>{const a=$('a',{className:'card',href:l.url,target:'_blank',rel:'noopener'});
   if(l.ts&&Date.now()-l.ts<864e5)a.append($('span',{className:'new',textContent:'NEW'}));
-  a.append($('div',{className:'tag',textContent:(l.module||'Lecture')+(l.sem?' · '+l.sem:'')}),$('div',{className:'t',textContent:l.title}),$('div',{className:'when',textContent:l.ts?'Added '+fmt(l.ts):''}),$('div',{className:'open'},[$('span',{textContent:'Open ›'}),$('span',{className:'grp'},[starBtn(l),dlBtn(l)])]));
+  a.append($('div',{className:'tag',textContent:(l.module||'Lecture')+(l.sem?' · '+l.sem:'')}),$('div',{className:'t',textContent:l.title}),$('div',{className:'when',textContent:l.ts?'Added '+fmt(l.ts):''}),$('div',{className:'open'},[$('span',{textContent:'Open ›'}),$('span',{className:'grp'},[cmBtn(l),starBtn(l),dlBtn(l)].filter(Boolean))]));
   if(window._own){const x=$('button',{className:'x',textContent:'×',title:'Remove'});x.onclick=e=>{e.preventDefault();S.lectures.splice(i,1);save()};a.append(x)}
   g.append(a)});
  gw.append(L.length?g:$('div',{className:'empty',textContent:'Nothing here yet.'}))}
@@ -130,9 +136,9 @@ function draw(){
  const m=$('main');
  m.append($('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Choose your year, semester and module, then open or download a lecture.'}));
  m.append($('div',{id:'fb'}),$('div',{id:'gw'}));
- const cm=community();if(cm)m.append(cm);m.append(footer());app.append(m);bar();list();
+ const cm=community();if(cm)m.append(cm);m.append(footer());app.append(m);bar();list();loadCounts();
  if(window._own)m.insertBefore(panel(),m.children[2]);
- if(S.music){
+ if(S.music&&window._own){
   if(audio)audio.pause();audio=new Audio(S.music);audio.loop=true;audio.volume=S.vol;try{audio.muted=localStorage.mute==='1'}catch(e){}
   audio.play().catch(()=>{});['pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest('#mute')){if(audio.paused&&!audio.muted)audio.play().catch(()=>{})}}));
   const mu=$('button',{id:'mute',className:'neon',textContent:'♪'});
@@ -163,13 +169,15 @@ function panel(){
  const fi=$('input',{type:'text',placeholder:'Feedback form link',value:S.feedback||''});const fib=$('button',{textContent:'Apply feedback link'});fib.onclick=()=>{S.feedback=fi.value.trim();save();draw()};
  const ai=$('input',{type:'text',placeholder:'Script link (from Google Apps Script)',value:S.api||''});const aib=$('button',{textContent:'Apply script link'});aib.onclick=()=>{S.api=ai.value.trim();save();draw()};
  const gi=$('input',{type:'text',placeholder:'Google Client ID',value:S.gid||''});const gib=$('button',{textContent:'Apply Client ID'});gib.onclick=()=>{S.gid=gi.value.trim();save();draw()};
+ const st=$('div',{id:'vis',textContent:'Subscribers and sign-ins: add the script link and the secret word to see them.'});
+ {const c=G.get();if(S.api&&c.k)API({action:'stats',key:c.k}).then(r=>{st.textContent=r.ok?'Subscribers: '+r.subscribers+'  \u00b7  People who signed in: '+r.logins+'  \u00b7  Sign-ins: '+r.events+'  \u00b7  Comments: '+r.comments:'Stats unavailable. Check the secret word.'}).catch(()=>{st.textContent='Stats unavailable.'})}
  const vis=$('div',{id:'vis',textContent:'Visitors: loading…'});fetch('https://efl-library.goatcounter.com/counter/TOTAL.json').then(r=>r.json()).then(j=>{vis.textContent='Visitors so far: '+j.count}).catch(()=>{vis.textContent='Visitor count not available yet. In GoatCounter Settings, turn on "Allow adding visitor counts on your website".'});
  const nf=$('input',{type:'text',placeholder:'Notify-me form link',value:S.notify||''});const nfb=$('button',{textContent:'Apply form link'});nfb.onclick=()=>{S.notify=nf.value.trim();save();draw()};
  const vol=$('input',{type:'range',min:0,max:100,value:Math.round(S.vol*100)});vol.oninput=()=>{S.vol=vol.value/100;if(audio)audio.volume=S.vol;save()};
  const up=(label,accept,fn)=>{const i=$('input',{type:'file',accept,hidden:true});i.onchange=async()=>{const f=i.files[0];if(!f)return;try{msg.textContent='Uploading '+f.name+'\u2026';const n=safe(f.name);await gh('assets/'+n,await b64(f),'Add '+n);fn(f,'assets/'+n);await pubLib();window._dirty=0;draw()}catch(e){msg.textContent=e.message}};return $('label',{className:'b',textContent:label},[i])};
  const pb=$('button',{id:'dlb',textContent:'Publish changes'});pb.style.display=window._dirty?'inline-block':'none';
  pb.onclick=async()=>{try{msg.textContent='Publishing\u2026';await pubLib();window._dirty=0;pb.style.display='none';msg.textContent='Published. Visitors see it in about a minute.'}catch(e){msg.textContent=e.message}};
- return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(vis),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),row(ct,cb),row(nf,nfb),row(fi,fib),row(ai,aib),row(gi,gib),row(mk('Alert secret word','k','password')),
+ return $('div',{id:'panel'},[$('b',{textContent:'Owner controls'}),row(vis),row(st),row(mk('GitHub username','u'),mk('Repository name','r'),mk('Access token','t','password')),row(nm,nb),row(ct,cb),row(nf,nfb),row(fi,fib),row(ai,aib),row(gi,gib),row(mk('Alert secret word','k','password')),
   row(up('Choose background (image/video)','image/*,video/*',(f,p)=>{S.bg=p;S.bgType=f.type.startsWith('video')?'video':'image'}),up('Choose music','audio/*,video/mp4,video/webm',(f,p)=>{S.music=p})),row('Music volume ',vol),row(pb),msg]);
 }
 function save(){window._dirty=1;bar();list();const d=document.getElementById('dlb');if(d)d.style.display='inline-block'}
