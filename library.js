@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/WhatsApp_Image_2026-12-21_at_14.58.43.jpeg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.23,
+ "vol": 0.11,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -106,22 +106,13 @@ window.LIB={
    "year": "3rd Year",
    "sem": "Semester 5",
    "module": "Didactics",
-   "ts": 1798151910260,
+   "ts": 1798152112987,
    "url": "assets/Didactics_Part_1_Key_Concepts_and_Learning_Theories.pdf"
-  },
-  {
-   "title": "Didactics Part 2 Teaching Methods",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Didactics",
-   "ts": 1798151955103,
-   "url": "assets/Didactics_Part_2_Teaching_Methods.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
  "notify": "",
  "feedback": "",
  "gid": "634173215553-fbjg3959ai02bmp4cdmmm0qffhgom6k0.apps.googleusercontent.com",
- "api": "https://script.google.com/macros/s/AKfycbxdASgBXCxtZFvg9i9udYetB9MC1_IxgGKAi5MYHqJsneJWHuITRZhufNztJHM77ID-Sg/exec",
- "musicPublic": true
+ "api": "https://script.google.com/macros/s/AKfycbxdASgBXCxtZFvg9i9udYetB9MC1_IxgGKAi5MYHqJsneJWHuITRZhufNztJHM77ID-Sg/exec"
 };
