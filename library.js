@@ -108,6 +108,14 @@ window.LIB={
    "module": "Didactics",
    "ts": 1798152112987,
    "url": "assets/Didactics_Part_1_Key_Concepts_and_Learning_Theories.pdf"
+  },
+  {
+   "title": "Didactics Part 2 Teaching Methods",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Didactics",
+   "ts": 1798152127935,
+   "url": "assets/Didactics_Part_2_Teaching_Methods.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
