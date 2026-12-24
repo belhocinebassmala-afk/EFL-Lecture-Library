@@ -100,6 +100,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797977830642,
    "url": "assets/Language_Contact_6th_lecture.pdf"
+  },
+  {
+   "title": "Didactics Part 1 Key Concepts and Learning Theories",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Didactics",
+   "ts": 1798151910260,
+   "url": "assets/Didactics_Part_1_Key_Concepts_and_Learning_Theories.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
