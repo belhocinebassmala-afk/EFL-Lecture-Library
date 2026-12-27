@@ -116,6 +116,14 @@ window.LIB={
    "module": "Didactics",
    "ts": 1798152208122,
    "url": "assets/Didactics_Part_2_Teaching_Methods.pdf"
+  },
+  {
+   "title": "Civilization Notes Part II",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Civilization",
+   "ts": 1798332222655,
+   "url": "assets/Civilization_Notes_Part_II.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
