@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/WhatsApp_Image_2026-12-21_at_14.58.43.jpeg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.11,
+ "vol": 0.35,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -123,5 +123,6 @@ window.LIB={
  "feedback": "",
  "gid": "634173215553-fbjg3959ai02bmp4cdmmm0qffhgom6k0.apps.googleusercontent.com",
  "api": "https://script.google.com/macros/s/AKfycbxdASgBXCxtZFvg9i9udYetB9MC1_IxgGKAi5MYHqJsneJWHuITRZhufNztJHM77ID-Sg/exec",
- "musicPublic": false
+ "musicPublic": false,
+ "musicHidden": true
 };
