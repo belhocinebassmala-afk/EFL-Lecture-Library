@@ -30,30 +30,6 @@ window.LIB={
    "url": "assets/Language_Variation_3_Pages.pdf"
   },
   {
-   "title": "Research Methodology 6 Page Notes",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541125785,
-   "url": "assets/Research_Methodology_6_Page_Notes.pdf"
-  },
-  {
-   "title": "Methodology  2nd",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541196820,
-   "url": "assets/Methodology_2nd.pdf"
-  },
-  {
-   "title": "Research Aims Objectives Questions 3rd",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541398488,
-   "url": "assets/Research_Aims_Objectives_Questions_3rd.pdf"
-  },
-  {
    "title": "Civilization Notes Complete",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -124,6 +100,14 @@ window.LIB={
    "module": "Civilization",
    "ts": 1798332222655,
    "url": "assets/Civilization_Notes_Part_II.pdf"
+  },
+  {
+   "title": "Research Methodology series",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1798443755382,
+   "url": "assets/Research_Methodology_series.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
