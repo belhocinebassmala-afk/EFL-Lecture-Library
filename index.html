@@ -94,7 +94,7 @@ let CC={};
 function loadCounts(){if(!S.api)return;fetch(S.api+'?action=counts&_='+Date.now()).then(r=>r.json()).then(j=>{CC=j.counts||{};list()}).catch(()=>{})}
 function openThread(l){const o=$('div',{className:'cmodal'}),b=$('div',{className:'cmbox'}),x=$('button',{className:'chip',textContent:'Close'});const close=()=>{o.remove();loadCounts()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};b.append(thread(l.url,l.title),x);o.append(b);document.body.append(o)}
 function cmBtn(l){if(!S.api||!S.gid)return null;const b=$('button',{className:'dl',title:'Comments'},[ico('chat'),CC[l.url]?' '+CC[l.url]:'']);b.onclick=e=>{e.preventDefault();e.stopPropagation();openThread(l)};return b}
-function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
+function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();if(GATE()){openLogin(l);return}const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
 let ME=null,PEND=null,GREADY=0;const ONME=[],Q=[];
 const jwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
 const API=b=>fetch(S.api,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
@@ -107,20 +107,26 @@ const gbtn=el=>gis(()=>google.accounts.id.renderButton(el,{theme:'filled_blue',s
 function ensureToken(){return new Promise(res=>{if(!ME)return res(null);if(ME.t&&ME.exp>Date.now()+60000)return res(ME.t);let done=0;const fin=v=>{if(!done){done=1;res(v)}};PEND=()=>fin(ME&&ME.t);gis(()=>{try{google.accounts.id.prompt()}catch(e){fin(null)}});setTimeout(()=>fin(null),9000)})}
 if(ME&&S.gid&&!(ME.t&&ME.exp>Date.now()+60000))gis(()=>{try{google.accounts.id.prompt()}catch(e){}});
 function topbar(){const el=$('div',{className:'top'});const r=()=>{el.innerHTML='';if(!S.api||!S.gid)return;if(ME){const o=$('button',{className:'dl',textContent:'Log out'});o.onclick=logout;el.append(avatar(ME.pic,ME.name),$('span',{className:'em',textContent:ME.email||ME.name}),o)}else{const b=$('div');el.append(b);gbtn(b)}};ONME.push(r);r();return el}
+const GATE=()=>S.api&&S.gid&&!window._own&&!ME;
+function openLogin(l){const o=$('div',{className:'cmodal'}),b=$('div',{className:'cmbox'}),c=$('section',{className:'cm'}),x=$('button',{className:'chip',textContent:'Close'}),g=$('div',{className:'cmrow'});
+ const close=()=>{const i=ONME.indexOf(f);if(i>=0)ONME.splice(i,1);o.remove()};x.onclick=close;o.onclick=e=>{if(e.target===o)close()};
+ const f=()=>{g.innerHTML='';if(ME){const a=$('a',{className:'chip',textContent:'Open lecture',href:l.url,target:'_blank',rel:'noopener'});a.style.textDecoration='none';a.onclick=()=>setTimeout(close,300);g.append(a)}else{const d=$('div');g.append(d);gbtn(d)}};
+ ONME.push(f);f();c.append($('h2',{textContent:'Log in to open this lecture'}),g);b.append(c,x);o.append(b);document.body.append(o)}
 function openAbout(){const o=$('div',{className:'cmodal'}),b=$('div',{className:'cmbox'}),c=$('section',{className:'cm'}),x=$('button',{className:'chip',textContent:'Close'});const close=()=>o.remove();x.onclick=close;o.onclick=e=>{if(e.target===o)close()};
  const sec=(t,p)=>[$('h2',{textContent:t}),$('p',{textContent:p})];const ct=(S.contact||'').trim();
- c.append(...sec('What this is','Revision notes for EFL students, organised by year, semester and module. They are prepared with AI assistance from the lecture PDFs, as a study aid to use alongside your lectures.'),...sec('How to use it','1. Choose your year, semester and module.  2. Open or download a lecture.  3. Log in to comment and to get an email when a new lecture is added.'),...sec('Who made it','Belhocine Basmala Hiba, a third-year English language (EFL) student.'+(ct?'  Contact: '+ct:'')));
+ c.append(...sec('What this is','Revision notes for EFL students, organised by year, semester and module. They are prepared with AI assistance from the lecture PDFs, as a study aid to use alongside your lectures.'),...sec('How to use it','1. Log in with Google.  2. Choose your year, semester and module.  3. Open or download a lecture, comment, and get an email when a new lecture is added.'),...sec('Who made it','Belhocine Basmala Hiba, a third-year English language (EFL) student.'+(ct?'  Contact: '+ct:'')));
  b.append(c,x);o.append(b);document.body.append(o)}
 function community(){return thread('','Send feedback')}
 function thread(lec,title){
  if(!S.api||!S.gid)return null;
  const w=$('section',{className:'cm'}),box=$('div',{className:'cmrow'}),msg=$('p',{className:'cmmsg'}),list=$('div');
  const ta=$('textarea',{placeholder:'Write your feedback or comment\u2026',maxLength:600,rows:3});
- const post=$('button',{className:'chip',textContent:'Post'}),al=$('button',{className:'chip',textContent:'Get lecture alerts'});
+ const post=$('button',{className:'chip',textContent:'Post'}),al=$('button',{className:'chip',textContent:'Get lecture alerts'}),sa=$('button',{className:'chip',textContent:'Stop alerts'});
  const call=async b=>{const t=await ensureToken();if(!t){logout();return{ok:0,err:'Please log in again.'}}try{return await API(Object.assign({token:t},b))}catch(e){return{ok:0,err:'Could not reach the server.'}}};
- const show=()=>{box.innerHTML='';if(ME){box.append(al);ta.disabled=post.disabled=false}else{ta.disabled=post.disabled=true;const b=$('div');box.append(b,$('span',{textContent:'Log in to comment'}));gbtn(b)}};
+ const show=()=>{box.innerHTML='';if(ME){box.append(al,sa);ta.disabled=post.disabled=false}else{ta.disabled=post.disabled=true;const b=$('div');box.append(b,$('span',{textContent:'Log in to comment'}));gbtn(b)}};
  post.onclick=async()=>{const t=ta.value.trim();if(!t||!ME)return;msg.textContent='Sending\u2026';const r=await call({action:'comment',text:t,lecture:lec});msg.textContent=r.ok?'Thank you! Your comment is posted.':(r.err||'Something went wrong.');if(r.ok){ta.value='';load()}};
  al.onclick=async()=>{msg.textContent='Saving\u2026';const r=await call({action:'subscribe'});msg.textContent=r.ok?'You are on the alert list.':(r.err||'Something went wrong.')};
+ sa.onclick=async()=>{msg.textContent='Saving…';const r=await call({action:'unsubscribe'});msg.textContent=r.ok?'You will no longer get alerts.':(r.err||'Something went wrong.')};
  const load=()=>API({action:'list',lecture:lec,token:ME&&ME.t&&ME.exp>Date.now()?ME.t:undefined}).then(j=>{list.innerHTML='';const c=j.comments||[];if(!c.length)list.textContent='No comments yet. Be the first.';c.forEach(x=>{const row=$('div',{className:'cmi'},[avatar(x.pic,x.name),$('b',{textContent:x.name}),$('span',{textContent:'  \u00b7  '+fmt(x.t)}),$('p',{textContent:x.text})]);
   if(ME&&x.id){const b=$('button',{className:'dl',textContent:x.mine?'Delete':'Report'});let armed=0;b.onclick=async()=>{if(x.mine&&!armed){armed=1;b.textContent='Sure? Delete';return}b.disabled=true;const r=await call({action:x.mine?'delete':'report',id:x.id});if(x.mine)load();else b.textContent=r.ok?'Reported':'Try again'};row.append(b)}
   list.append(row)})}).catch(()=>{list.textContent='Comments could not load.'});
@@ -139,7 +145,7 @@ function list(){const gw=document.getElementById('gw');gw.innerHTML='';const q=F
  const fv=FV();
  const L=S.lectures.map((l,i)=>({l,i})).filter(({l})=>(l.year||'3rd Year')===F.y&&(F.s==='all'||l.sem===F.s)&&(F.m==='all'||l.module===F.m)&&(!q||(l.title+' '+(l.module||'')).toLowerCase().includes(q))).sort((a,b)=>(fv.includes(b.l.url)-fv.includes(a.l.url))||((b.l.ts||0)-(a.l.ts||0)));
  const g=$('div',{className:'grid'});
- L.forEach(({l,i})=>{const a=$('a',{className:'card',href:l.url,target:'_blank',rel:'noopener'});
+ L.forEach(({l,i})=>{const a=$('a',{className:'card',href:l.url,target:'_blank',rel:'noopener'});a.onclick=e=>{if(GATE()){e.preventDefault();openLogin(l)}};
   if(l.ts&&Date.now()-l.ts<864e5)a.append($('span',{className:'new',textContent:'NEW'}));
   a.append($('div',{className:'tag',textContent:(l.module||'Lecture')+(l.sem?' · '+l.sem:'')}),$('div',{className:'t',textContent:l.title}),$('div',{className:'when',textContent:l.ts?'Added '+fmt(l.ts):''}),$('div',{className:'open'},[$('span',{textContent:'Open ›'}),$('span',{className:'grp'},[cmBtn(l),starBtn(l),dlBtn(l)].filter(Boolean))]));
   if(window._own){const x=$('button',{className:'x',textContent:'×',title:'Remove'});x.onclick=e=>{e.preventDefault();S.lectures.splice(i,1);save()};a.append(x)}
@@ -150,7 +156,7 @@ function draw(){
  if(S.bg){bg.append(S.bgType==='video'?$('video',{src:S.bg,autoplay:true,loop:true,muted:true,playsInline:true}):$('img',{src:S.bg,alt:''}))}
  ONME.length=0;app.innerHTML='';
  const m=$('main');
- m.append(topbar(),$('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Choose your year, semester and module, then open or download a lecture.'}));if(S.api&&S.gid){const nb2=$('button',{className:'note'},[ico('bell'),' Want an email when a new lecture is added? Log in and press "Get lecture alerts" at the bottom.']);nb2.onclick=()=>{const c=document.querySelector('.cm');if(c)c.scrollIntoView({behavior:'smooth'})};m.append(nb2)}
+ m.append(topbar(),$('h1',{textContent:S.name}),$('p',{className:'sub',textContent:'Choose your year, semester and module, then open or download a lecture.'}));if(S.api&&S.gid){const nb2=$('button',{className:'note'},[ico('bell'),' Log in to open lectures. Press "Get lecture alerts" at the bottom for an email when a new one is added.']);nb2.onclick=()=>{const c=document.querySelector('.cm');if(c)c.scrollIntoView({behavior:'smooth'})};m.append(nb2)}
  m.append($('div',{id:'fb'}),$('div',{id:'gw'}));
  const cm=community();if(cm)m.append(cm);m.append(footer());app.append(m);bar();list();loadCounts();
  if(window._own)m.insertBefore(panel(),m.children[2]);
