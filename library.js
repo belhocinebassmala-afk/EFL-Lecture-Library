@@ -100,6 +100,14 @@ window.LIB={
    "module": "Civilization",
    "ts": 1798332222655,
    "url": "assets/Civilization_Notes_Part_II.pdf"
+  },
+  {
+   "title": "Research Methodology series",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1798444369739,
+   "url": "assets/Research_Methodology_series.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
