@@ -3,7 +3,7 @@ window.LIB={
  "bg": "assets/WhatsApp_Image_2026-12-21_at_14.58.43.jpeg",
  "bgType": "image",
  "music": "assets/music.mp4",
- "vol": 0.11,
+ "vol": 0.79,
  "lectures": [
   {
    "title": "Language and Culture Revision Notes V2",
@@ -28,30 +28,6 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1797539655997,
    "url": "assets/Language_Variation_3_Pages.pdf"
-  },
-  {
-   "title": "Research Methodology 6 Page Notes",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541125785,
-   "url": "assets/Research_Methodology_6_Page_Notes.pdf"
-  },
-  {
-   "title": "Methodology  2nd",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541196820,
-   "url": "assets/Methodology_2nd.pdf"
-  },
-  {
-   "title": "Research Aims Objectives Questions 3rd",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Methodology",
-   "ts": 1797541398488,
-   "url": "assets/Research_Aims_Objectives_Questions_3rd.pdf"
   },
   {
    "title": "Civilization Notes Complete",
@@ -116,6 +92,22 @@ window.LIB={
    "module": "Didactics",
    "ts": 1798152208122,
    "url": "assets/Didactics_Part_2_Teaching_Methods.pdf"
+  },
+  {
+   "title": "Civilization Notes Part II",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Civilization",
+   "ts": 1798332222655,
+   "url": "assets/Civilization_Notes_Part_II.pdf"
+  },
+  {
+   "title": "Research Methodology series",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Methodology",
+   "ts": 1798444369739,
+   "url": "assets/Research_Methodology_series.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
@@ -123,5 +115,6 @@ window.LIB={
  "feedback": "",
  "gid": "634173215553-fbjg3959ai02bmp4cdmmm0qffhgom6k0.apps.googleusercontent.com",
  "api": "https://script.google.com/macros/s/AKfycbxdASgBXCxtZFvg9i9udYetB9MC1_IxgGKAi5MYHqJsneJWHuITRZhufNztJHM77ID-Sg/exec",
- "musicPublic": false
+ "musicPublic": false,
+ "musicHidden": true
 };
