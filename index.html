@@ -179,7 +179,11 @@ async function gh(path,content,msg){const c=G.get();if(!c.u||!c.r||!c.t)throw ne
  let sha;const g=await fetch(url,{headers:H});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error('GitHub error '+g.status+': check username, repository name and token.');
  const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content,sha})});if(!p.ok)throw new Error('Upload failed ('+p.status+') for '+path+'. If the file is over 25 MB, upload it on github.com instead.')}
 async function pingNotify(items){const c=G.get();if(!S.api||!c.k||!items.length)return;try{await fetch(S.api,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'notify',key:c.k,site:new URL('.',location.href).href,items:items.map(i=>({title:i.title,module:i.module,url:i.url}))})})}catch(e){}}
-const pubLib=()=>gh('library.js',utf('window.LIB='+JSON.stringify(S,null,1)+';'),'Update library');
+async function pubLib(){const c=G.get();
+ try{const r=await fetch('https://api.github.com/repos/'+c.u+'/'+c.r+'/contents/library.js',{headers:{Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'}});
+  if(r.ok){const j=await r.json();const t=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));const cur=JSON.parse(t.replace(/^window\.LIB=/,'').replace(/;\s*$/,''));
+   ['api','gid','notify','feedback','contact','musicPublic'].forEach(k=>{if(S[k]===undefined&&cur[k]!==undefined)S[k]=cur[k]})}}catch(e){}
+ return gh('library.js',utf('window.LIB='+JSON.stringify(S,null,1)+';'),'Update library')}
 const say=t=>{const d=document.querySelector('.drop');if(d)d.textContent=t};
 function panel(){
  const row=(...k)=>$('div',{className:'row'},k);const c=G.get();
