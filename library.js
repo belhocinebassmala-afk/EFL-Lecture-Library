@@ -14,22 +14,6 @@ window.LIB={
    "url": "assets/Language_and_Culture_Revision_Notes_V2.pdf"
   },
   {
-   "title": "Language and Society 3 Pages Simple",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797539631401,
-   "url": "assets/Language_and_Society_3_Pages_Simple.pdf"
-  },
-  {
-   "title": "Language Variation 3 Pages",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797539655997,
-   "url": "assets/Language_Variation_3_Pages.pdf"
-  },
-  {
    "title": "Civilization Notes Complete",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -94,20 +78,12 @@ window.LIB={
    "url": "assets/Research_Methodology_series.pdf"
   },
   {
-   "title": "Lecture 4 continued and Lecture 5",
+   "title": "LECTURE 03 Language and Society",
    "year": "3rd Year",
    "sem": "Semester 5",
    "module": "Linguistics",
-   "ts": 1798589799393,
-   "url": "assets/Lecture_4_continued_and_Lecture_5.pdf"
-  },
-  {
-   "title": "Language Contact",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1798589815397,
-   "url": "assets/Language_Contact_.pdf"
+   "ts": 1798590160361,
+   "url": "assets/LECTURE_03_Language_and_Society.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
