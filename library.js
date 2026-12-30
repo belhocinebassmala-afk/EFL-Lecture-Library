@@ -62,22 +62,6 @@ window.LIB={
    "url": "assets/Marxism_2nd_lecture_.pdf"
   },
   {
-   "title": "Language Variation Lecture 04 continuous and Lecture 05",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797977800025,
-   "url": "assets/Language_Variation_Lecture_04_continuous_and_Lecture_05_.pdf"
-  },
-  {
-   "title": "Language  Contact 6th lecture",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797977830642,
-   "url": "assets/Language_Contact_6th_lecture.pdf"
-  },
-  {
    "title": "Didactics Part 1 Key Concepts and Learning Theories",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -108,6 +92,14 @@ window.LIB={
    "module": "Methodology",
    "ts": 1798444369739,
    "url": "assets/Research_Methodology_series.pdf"
+  },
+  {
+   "title": "Lecture 4 continued and Lecture 5",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798589799393,
+   "url": "assets/Lecture_4_continued_and_Lecture_5.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
