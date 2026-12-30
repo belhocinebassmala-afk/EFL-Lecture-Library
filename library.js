@@ -6,7 +6,7 @@ window.LIB={
  "vol": 0.79,
  "lectures": [
   {
-   "title": "Language and Culture Revision Notes V2",
+   "title": "LECTURE 02Language and Culture",
    "year": "3rd Year",
    "sem": "Semester 5",
    "module": "Linguistics",
