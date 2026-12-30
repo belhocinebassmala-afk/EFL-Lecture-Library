@@ -100,6 +100,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1798589799393,
    "url": "assets/Lecture_4_continued_and_Lecture_5.pdf"
+  },
+  {
+   "title": "Language Contact",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798589815397,
+   "url": "assets/Language_Contact_.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
