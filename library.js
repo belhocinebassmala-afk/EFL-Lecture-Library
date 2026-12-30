@@ -14,22 +14,6 @@ window.LIB={
    "url": "assets/Language_and_Culture_Revision_Notes_V2.pdf"
   },
   {
-   "title": "Language and Society 3 Pages Simple",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797539631401,
-   "url": "assets/Language_and_Society_3_Pages_Simple.pdf"
-  },
-  {
-   "title": "Language Variation 3 Pages",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797539655997,
-   "url": "assets/Language_Variation_3_Pages.pdf"
-  },
-  {
    "title": "Civilization Notes Complete",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -62,22 +46,6 @@ window.LIB={
    "url": "assets/Marxism_2nd_lecture_.pdf"
   },
   {
-   "title": "Language Variation Lecture 04 continuous and Lecture 05",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797977800025,
-   "url": "assets/Language_Variation_Lecture_04_continuous_and_Lecture_05_.pdf"
-  },
-  {
-   "title": "Language  Contact 6th lecture",
-   "year": "3rd Year",
-   "sem": "Semester 5",
-   "module": "Linguistics",
-   "ts": 1797977830642,
-   "url": "assets/Language_Contact_6th_lecture.pdf"
-  },
-  {
    "title": "Didactics Part 1 Key Concepts and Learning Theories",
    "year": "3rd Year",
    "sem": "Semester 5",
@@ -108,6 +76,38 @@ window.LIB={
    "module": "Methodology",
    "ts": 1798444369739,
    "url": "assets/Research_Methodology_series.pdf"
+  },
+  {
+   "title": "LECTURE 03 Language and Society",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590160361,
+   "url": "assets/LECTURE_03_Language_and_Society.pdf"
+  },
+  {
+   "title": "LECTURE 04 Language Variation",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590218225,
+   "url": "assets/LECTURE_04_Language_Variation_.pdf"
+  },
+  {
+   "title": "LECTURE 04 continued and LECTURE 05 Language Variation (American vs. British English)",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590359639,
+   "url": "assets/LECTURE_04_continued_and_LECTURE_05_Language_Variation_American_vs._British_English_.pdf"
+  },
+  {
+   "title": "LECTURE 06 Language  Contact",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590392249,
+   "url": "assets/LECTURE_06_Language_Contact.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
