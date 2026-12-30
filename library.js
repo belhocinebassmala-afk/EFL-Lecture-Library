@@ -84,6 +84,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1798590160361,
    "url": "assets/LECTURE_03_Language_and_Society.pdf"
+  },
+  {
+   "title": "LECTURE 04 Language Variation",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590218225,
+   "url": "assets/LECTURE_04_Language_Variation_.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
