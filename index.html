@@ -97,7 +97,7 @@ function cmBtn(l){if(!S.api||!S.gid)return null;const b=$('button',{className:'d
 function dlBtn(l){const b=$('button',{className:'dl',textContent:'⬇ Download'});b.onclick=e=>{e.preventDefault();e.stopPropagation();if(GATE()){openLogin(l);return}const t=$('a',{href:l.url,download:(l.title||'lecture')+'.pdf'});document.body.append(t);t.click();t.remove()};return b}
 let ME=null,PEND=null,GREADY=0;const ONME=[],Q=[];
 const jwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(e){return null}};
-const API=b=>fetch(S.api,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+const API=b=>fetch(S.api,{method:'POST',body:JSON.stringify(b)}).then(r=>r.text()).then(t=>{try{return JSON.parse(t)}catch(e){return{ok:0,err:'The server sent an unexpected answer. Please try again in a minute.'}}});
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 function setMe(c){const p=jwt(c)||{};ME={t:c,exp:(p.exp||0)*1000,name:p.name||p.email,pic:p.picture,email:p.email};LS.set('gt',c);LS.set('gp',JSON.stringify({name:ME.name,pic:ME.pic,email:ME.email}))}
 try{const p=JSON.parse(LS.get('gp')||'null');if(p){ME={name:p.name,pic:p.pic,email:p.email,t:null,exp:0};const t=LS.get('gt'),q=t&&jwt(t);if(q&&q.exp*1000>Date.now()+60000){ME.t=t;ME.exp=q.exp*1000}}}catch(e){}
