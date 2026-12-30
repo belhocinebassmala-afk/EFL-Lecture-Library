@@ -100,6 +100,14 @@ window.LIB={
    "module": "Linguistics",
    "ts": 1798590359639,
    "url": "assets/LECTURE_04_continued_and_LECTURE_05_Language_Variation_American_vs._British_English_.pdf"
+  },
+  {
+   "title": "LECTURE 06 Language  Contact",
+   "year": "3rd Year",
+   "sem": "Semester 5",
+   "module": "Linguistics",
+   "ts": 1798590392249,
+   "url": "assets/LECTURE_06_Language_Contact.pdf"
   }
  ],
  "contact": "belhocinebassmala@gmail.com",
